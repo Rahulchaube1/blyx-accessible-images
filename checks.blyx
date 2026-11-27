@@ -1,0 +1,35 @@
+use std::cli;
+use vendor::accessible_images::accessible_images;
+
+fn main() {
+    let mut state = accessible_images_start();
+    state = accessible_images_step(state, "images", 2.0);
+    println!(accessible_images_command(state));
+    state = accessible_images_step(state, "decorative", 0.0);
+    println!(accessible_images_command(state));
+    state = accessible_images_step(state, "described", 0.0);
+    println!(accessible_images_command(state));
+    state = accessible_images_step(state, "publish", 0.0);
+    println!(accessible_images_command(state));
+    println!(len(accessible_images_step([], "bad", 0.0)));
+    println!(accessible_images_command(accessible_images_step(accessible_images_start(), "unrecognized", 0.0)));
+    println!(len(accessible_images_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "images");
+    events = args_push(events, "decorative");
+    events = args_push(events, "described");
+    events = args_push(events, "publish");
+    println!(accessible_images_command(accessible_images_replay(events, [2, 0, 0, 0])));
+    let branch_0 = accessible_images_step([0, 0, 0], "images", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && accessible_images_command(branch_0) == "request_alt_review");
+    let branch_1 = accessible_images_step([1, 2, 0], "described", 0.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && accessible_images_command(branch_1) == "accept_description");
+    let branch_2 = accessible_images_step([1, 2, 0], "decorative", 0.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && accessible_images_command(branch_2) == "mark_decorative");
+    let branch_3 = accessible_images_step([1, 1, 0], "described", 0.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && accessible_images_command(branch_3) == "complete_audit");
+    let branch_4 = accessible_images_step([1, 1, 0], "decorative", 0.0);
+    println!(at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && accessible_images_command(branch_4) == "complete_audit");
+    let branch_5 = accessible_images_step([2, 0, 0], "publish", 0.0);
+    println!(at(branch_5, 0) == 3.0 && at(branch_5, 1) == 0.0 && accessible_images_command(branch_5) == "release_document");
+}

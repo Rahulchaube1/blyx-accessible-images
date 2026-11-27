@@ -1,0 +1,27 @@
+{
+  "accessible_images_start": {
+    "prefix": "accessible_images_start",
+    "body": "accessible_images_start()",
+    "description": "Accessible Images \u00b7 Track unresolved image alternatives and count explicitly decorative images as reviewed."
+  },
+  "accessible_images_step": {
+    "prefix": "accessible_images_step",
+    "body": "accessible_images_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Accessible Images \u00b7 Track unresolved image alternatives and count explicitly decorative images as reviewed."
+  },
+  "accessible_images_command": {
+    "prefix": "accessible_images_command",
+    "body": "accessible_images_command(${1:snapshot})",
+    "description": "Accessible Images \u00b7 Track unresolved image alternatives and count explicitly decorative images as reviewed."
+  },
+  "accessible_images_replay": {
+    "prefix": "accessible_images_replay",
+    "body": "accessible_images_replay(${1:events}, ${2:values})",
+    "description": "Accessible Images \u00b7 Track unresolved image alternatives and count explicitly decorative images as reviewed."
+  },
+  "Import accessible_images": {
+    "prefix": "use_accessible_images",
+    "body": "use vendor::accessible_images::accessible_images;",
+    "description": "Import the installed Accessible Images module"
+  }
+}
