@@ -1,10 +1,12 @@
 # Accessible Images
 
-![Package logo](https://github.com/Rahulchaube1/blyx-accessible-images/raw/v0.1.1/editor/icon.png)
+![Northern lapwing](https://github.com/Rahulchaube1/blyx-accessible-images/raw/v0.1.2/editor/icon.png)
 
 Track unresolved image alternatives and count explicitly decorative images as reviewed.
 
-Document production and accessibility · framework · 0.1.1
+Document production and accessibility · framework · 0.1.2
+
+Framework bird: Northern lapwing.
 
 ## Drive the workflow
 
@@ -38,11 +40,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo accessible_images@0.1.1
+nest demo accessible_images@0.1.2
 blyxc native-run accessible_images-demo/main.blyx
 ```
 
-Install with `nest add accessible_images@0.1.1` and import `vendor::accessible_images::accessible_images`.
+Install with `nest add accessible_images@0.1.2` and import `vendor::accessible_images::accessible_images`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 

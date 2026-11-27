@@ -2,7 +2,7 @@
   "name": "blyx-accessible-images",
   "displayName": "Accessible Images for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Track unresolved image alternatives and count explicitly decorative images as reviewed.",
   "license": "MIT",
   "engines": {
