@@ -1,0 +1,56 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use accessible_images;
+
+pub fn accessible_images_verify_install() -> i64 {
+    let mut state = accessible_images_start();
+    state = accessible_images_step(state, "images", 2.0);
+    if (accessible_images_command(state)) != "request_alt_review" { return 1; }
+    state = accessible_images_step(state, "decorative", 0.0);
+    if (accessible_images_command(state)) != "mark_decorative" { return 2; }
+    state = accessible_images_step(state, "described", 0.0);
+    if (accessible_images_command(state)) != "complete_audit" { return 3; }
+    state = accessible_images_step(state, "publish", 0.0);
+    if (accessible_images_command(state)) != "release_document" { return 4; }
+    if (len(accessible_images_step([], "bad", 0.0))) != 0 { return 5; }
+    if (accessible_images_command(accessible_images_step(accessible_images_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(accessible_images_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "images");
+    events = args_push(events, "decorative");
+    events = args_push(events, "described");
+    events = args_push(events, "publish");
+    if (accessible_images_command(accessible_images_replay(events, [2, 0, 0, 0]))) != "release_document" { return 8; }
+    let branch_0 = accessible_images_step([0, 0, 0], "images", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && accessible_images_command(branch_0) == "request_alt_review") != true { return 9; }
+    let branch_1 = accessible_images_step([1, 2, 0], "described", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && accessible_images_command(branch_1) == "accept_description") != true { return 10; }
+    let branch_2 = accessible_images_step([1, 2, 0], "decorative", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && accessible_images_command(branch_2) == "mark_decorative") != true { return 11; }
+    let branch_3 = accessible_images_step([1, 1, 0], "described", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && accessible_images_command(branch_3) == "complete_audit") != true { return 12; }
+    let branch_4 = accessible_images_step([1, 1, 0], "decorative", 0.0);
+    if (at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && accessible_images_command(branch_4) == "complete_audit") != true { return 13; }
+    let branch_5 = accessible_images_step([2, 0, 0], "publish", 0.0);
+    if (at(branch_5, 0) == 3.0 && at(branch_5, 1) == 0.0 && accessible_images_command(branch_5) == "release_document") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn accessible_images_check_name(code: i64) -> str {
+    if code == 1 { return "images 2.0: request_alt_review"; }
+    if code == 2 { return "decorative 0.0: mark_decorative"; }
+    if code == 3 { return "described 0.0: complete_audit"; }
+    if code == 4 { return "publish 0.0: release_document"; }
+    if code == 5 { return "len(accessible_images_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "accessible_images_command(accessible_images_step(accessible_images_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(accessible_images_replay(args_new(), [1]))"; }
+    if code == 8 { return "accessible_images_command(accessible_images_replay(events, [2, 0, 0, 0]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && accessible_images_command(branch_0) == \"request_alt_review\""; }
+    if code == 10 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && accessible_images_command(branch_1) == \"accept_description\""; }
+    if code == 11 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && accessible_images_command(branch_2) == \"mark_decorative\""; }
+    if code == 12 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && accessible_images_command(branch_3) == \"complete_audit\""; }
+    if code == 13 { return "at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && accessible_images_command(branch_4) == \"complete_audit\""; }
+    if code == 14 { return "at(branch_5, 0) == 3.0 && at(branch_5, 1) == 0.0 && accessible_images_command(branch_5) == \"release_document\""; }
+    ""
+}
